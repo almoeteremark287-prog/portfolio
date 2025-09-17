@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remark D. Almoete - Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+        
+        .gradient-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 0.8; }
+        }
+        
+        .code-animation {
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+            border-right: 3px solid #667eea;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #667eea }
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .skill-bar {
+            transition: width 2s ease-in-out;
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold text-gray-800">RDA</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-gray-600 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#skills" class="nav-link text-gray-600 hover:text-blue-600 transition-colors">Skills</a>
+                    <a href="#projects" class="nav-link text-gray-600 hover:text-blue-600 transition-colors">Projects</a>
+                    <a href="#contact" class="nav-link text-gray-600 hover:text-blue-600 transition-colors">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-gray-600 hover:text-blue-600">Home</a>
+                <a href="#about" class="block py-2 text-gray-600 hover:text-blue-600">About</a>
+                <a href="#skills" class="block py-2 text-gray-600 hover:text-blue-600">Skills</a>
+                <a href="#projects" class="block py-2 text-gray-600 hover:text-blue-600">Projects</a>
+                <a href="#contact" class="block py-2 text-gray-600 hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen gradient-bg flex items-center justify-center text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="floating mb-8 relative z-10">
+                <!-- Profile Photo -->
+                <div class="w-40 h-40 mx-auto relative mb-4">
+                    <div class="absolute inset-0 rounded-full border-2 border-cyan-400/50 animate-spin" style="animation-duration: 8s;"></div>
+                    <div class="absolute inset-2 rounded-full border border-purple-400/50 animate-spin" style="animation-duration: 6s; animation-direction: reverse;"></div>
+                    <div class="w-32 h-32 mx-auto mt-4 bg-gradient-to-br from-cyan-400/20 to-purple-600/20 rounded-full flex items-center justify-center backdrop-blur-sm border border-cyan-400/30 relative overflow-hidden">
+                        <!-- Profile Image Placeholder - Replace src with your actual photo -->
+                        <div class="w-28 h-28 bg-gradient-to-br from-gray-300 to-gray-400 rounded-full flex items-center justify-center text-gray-600 text-2xl font-bold relative z-10" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <span class="text-white text-xl">RDA</span>
+                        </div>
+                        <!-- Uncomment and replace with your photo URL -->
+                        <!-- <img src="YOUR_PHOTO_URL_HERE" alt="Remark D. Almoete" class="w-28 h-28 rounded-full object-cover relative z-10" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"> -->
+                        <!-- <div class="w-28 h-28 bg-gradient-to-br from-gray-300 to-gray-400 rounded-full flex items-center justify-center text-gray-600 text-2xl font-bold relative z-10 hidden" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"><span class="text-white text-xl">RDA</span></div> -->
+                    </div>
+                </div>
+                <!-- Tech Icon -->
+                <div class="w-16 h-16 mx-auto bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm border border-cyan-400/30 relative">
+                    <i class="fas fa-robot text-2xl text-cyan-400 relative z-10"></i>
+                </div>
+                <!-- Circuit lines -->
+                <div class="absolute top-16 left-1/2 transform -translate-x-1/2 w-64 h-64 pointer-events-none">
+                    <svg class="w-full h-full opacity-30" viewBox="0 0 200 200">
+                        <defs>
+                            <linearGradient id="circuit" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00ffff;stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:#ff00ff;stop-opacity:0.8" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M20,100 L60,100 L60,60 L100,60 L100,100 L140,100 L140,140 L180,140" 
+                              stroke="url(#circuit)" stroke-width="2" fill="none" opacity="0.6">
+                            <animate attributeName="stroke-dasharray" values="0,200;200,0;0,200" dur="3s" repeatCount="indefinite"/>
+                        </path>
+                        <circle cx="60" cy="100" r="3" fill="#00ffff" opacity="0.8">
+                            <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="100" cy="60" r="3" fill="#ff00ff" opacity="0.8">
+                            <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="140" cy="140" r="3" fill="#00ffff" opacity="0.8">
+                            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 relative z-10" style="text-shadow: 0 0 20px rgba(0,255,255,0.5), 0 0 40px rgba(0,255,255,0.3);">REMARK D. ALMOETE</h1>
+            <div class="text-xl md:text-2xl mb-8 h-8 relative z-10">
+                <span class="code-animation text-cyan-300" style="text-shadow: 0 0 10px rgba(0,255,255,0.7);">Full Stack Developer & AI Enthusiast</span>
+            </div>
+            <p class="text-lg md:text-xl mb-8 opacity-90 max-w-2xl mx-auto relative z-10 text-gray-200">
+                Passionate about creating innovative web solutions and turning complex problems into elegant code with cutting-edge technology.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+                <a href="#projects" class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-cyan-500/25" style="box-shadow: 0 0 20px rgba(0,255,255,0.3);">
+                    <i class="fas fa-rocket mr-2"></i>View My Work
+                </a>
+                <a href="#contact" class="border-2 border-cyan-400 text-cyan-300 px-8 py-3 rounded-full font-semibold hover:bg-cyan-400 hover:text-gray-900 transition-all duration-300 transform hover:scale-105 backdrop-blur-sm" style="box-shadow: 0 0 15px rgba(0,255,255,0.2);">
+                    <i class="fas fa-satellite-dish mr-2"></i>Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative overflow-hidden" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+        <!-- Robotic Background Elements -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-32 h-32 border border-cyan-400/30 rounded-lg transform rotate-45"></div>
+            <div class="absolute top-20 right-20 w-24 h-24 border border-purple-400/30 rounded-full"></div>
+            <div class="absolute bottom-20 left-1/4 w-16 h-16 border border-cyan-400/30 rounded-lg transform rotate-12"></div>
+            <div class="absolute bottom-10 right-1/3 w-20 h-20 border border-purple-400/30 rounded-full"></div>
+        </div>
+        
+        <!-- Circuit Pattern Background -->
+        <div class="absolute inset-0 opacity-20">
+            <svg class="w-full h-full" viewBox="0 0 800 600">
+                <defs>
+                    <pattern id="circuit-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                        <path d="M20,20 L80,20 L80,80 L20,80 Z" stroke="#00ffff" stroke-width="1" fill="none" opacity="0.3"/>
+                        <circle cx="20" cy="20" r="2" fill="#00ffff" opacity="0.5"/>
+                        <circle cx="80" cy="80" r="2" fill="#ff00ff" opacity="0.5"/>
+                        <path d="M50,20 L50,80" stroke="#00ffff" stroke-width="1" opacity="0.2"/>
+                        <path d="M20,50 L80,50" stroke="#ff00ff" stroke-width="1" opacity="0.2"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#circuit-pattern)"/>
+            </svg>
+        </div>
+        
+        <!-- Animated Particles -->
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-cyan-400 rounded-full opacity-60 animate-pulse"></div>
+            <div class="absolute top-1/3 right-1/4 w-1 h-1 bg-purple-400 rounded-full opacity-80 animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-1/3 left-1/3 w-1.5 h-1.5 bg-cyan-400 rounded-full opacity-70 animate-pulse" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-1/4 right-1/3 w-1 h-1 bg-purple-400 rounded-full opacity-60 animate-pulse" style="animation-delay: 0.5s;"></div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4" style="text-shadow: 0 0 20px rgba(0,255,255,0.3);">About Me</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold text-cyan-300 mb-6" style="text-shadow: 0 0 10px rgba(0,255,255,0.5);">Hello! I'm Remark</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        I'm a passionate full-stack developer with over 3 years of experience in creating 
+                        web applications that solve real-world problems. I love working with modern technologies 
+                        and am always eager to learn new frameworks and tools.
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        My journey in programming started with curiosity about how websites work, and it has 
+                        evolved into a career where I get to build amazing digital experiences every day.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-full text-sm border border-cyan-400/30 backdrop-blur-sm">Problem Solver</span>
+                        <span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-sm border border-green-400/30 backdrop-blur-sm">Team Player</span>
+                        <span class="bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-sm border border-purple-400/30 backdrop-blur-sm">Quick Learner</span>
+                        <span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-sm border border-orange-400/30 backdrop-blur-sm">Detail Oriented</span>
+                    </div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-cyan-400/20 relative overflow-hidden">
+                    <!-- Inner circuit decoration -->
+                    <div class="absolute top-0 right-0 w-16 h-16 opacity-20">
+                        <svg viewBox="0 0 64 64" class="w-full h-full">
+                            <path d="M8,8 L56,8 L56,56 L8,56 Z" stroke="#00ffff" stroke-width="1" fill="none"/>
+                            <circle cx="8" cy="8" r="2" fill="#00ffff"/>
+                            <circle cx="56" cy="56" r="2" fill="#ff00ff"/>
+                            <path d="M32,8 L32,56" stroke="#00ffff" stroke-width="1" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    
+                    <h4 class="text-xl font-semibold text-white mb-6 relative z-10">Quick Facts</h4>
+                    <div class="space-y-4 relative z-10">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-cyan-400 w-6"></i>
+                            <span class="text-gray-300">Based in Philippines</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-graduation-cap text-cyan-400 w-6"></i>
+                            <span class="text-gray-300">Computer Science Graduate</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-briefcase text-cyan-400 w-6"></i>
+                            <span class="text-gray-300">3+ Years Experience</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-coffee text-cyan-400 w-6"></i>
+                            <span class="text-gray-300">Coffee Enthusiast</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Skills & Technologies</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Frontend -->
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-laptop-code text-4xl text-blue-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Frontend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">React.js</span>
+                                <span class="text-gray-600">90%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-blue-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">JavaScript</span>
+                                <span class="text-gray-600">95%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-yellow-500 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">HTML/CSS</span>
+                                <span class="text-gray-600">98%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-orange-500 h-2 rounded-full" style="width: 98%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-server text-4xl text-green-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Backend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">Node.js</span>
+                                <span class="text-gray-600">85%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-green-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">Python</span>
+                                <span class="text-gray-600">80%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-blue-500 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">PHP</span>
+                                <span class="text-gray-600">75%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-purple-600 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database & Tools -->
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-database text-4xl text-purple-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Database & Tools</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">MySQL</span>
+                                <span class="text-gray-600">88%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-orange-600 h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">Git</span>
+                                <span class="text-gray-600">92%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-red-600 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">Docker</span>
+                                <span class="text-gray-600">70%</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-blue-400 h-2 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Projects</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-white text-4xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">E-Commerce Platform</h3>
+                        <p class="text-gray-600 mb-4">A full-stack e-commerce solution with React frontend and Node.js backend, featuring payment integration and admin dashboard.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">React</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Node.js</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">MongoDB</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <button class="text-blue-600 hover:text-blue-800 transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i>Demo
+                            </button>
+                            <button class="text-gray-600 hover:text-gray-800 transition-colors">
+                                <i class="fab fa-github mr-1"></i>Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                        <i class="fas fa-tasks text-white text-4xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">Task Management App</h3>
+                        <p class="text-gray-600 mb-4">A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Vue.js</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Laravel</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Redis</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <button class="text-blue-600 hover:text-blue-800 transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i>Demo
+                            </button>
+                            <button class="text-gray-600 hover:text-gray-800 transition-colors">
+                                <i class="fab fa-github mr-1"></i>Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-4xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">Analytics Dashboard</h3>
+                        <p class="text-gray-600 mb-4">A comprehensive analytics dashboard with interactive charts, real-time data visualization, and customizable reports.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">React</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">D3.js</span>
+                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-xs">PostgreSQL</span>
+                        </div>
+                        <div class="flex space-x-4">
+                            <button class="text-blue-600 hover:text-blue-800 transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i>Demo
+                            </button>
+                            <button class="text-gray-600 hover:text-gray-800 transition-colors">
+                                <i class="fab fa-github mr-1"></i>Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg">Let's discuss your next project or just say hello!</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Email</p>
+                                <p class="text-gray-800 font-semibold">remark.almoete@email.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Phone</p>
+                                <p class="text-gray-800 font-semibold">+63 912 345 6789</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-purple-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-600">Location</p>
+                                <p class="text-gray-800 font-semibold">Philippines</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-4">Follow Me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-gray-900 transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-blue-400 text-white rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-6">Send Message</h3>
+                    <p class="text-sm text-gray-500 mb-6 bg-yellow-50 p-3 rounded border-l-4 border-yellow-400">
+                        <i class="fas fa-info-circle mr-2"></i>Demo Form - Messages are not actually sent
+                    </p>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Your Name" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="your.email@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-gray-400">&copy; 2024 Remark D. Almoete. All rights reserved.</p>
+            <p class="text-gray-500 text-sm mt-2">Built with passion and lots of coffee ☕</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            button.textContent = 'Message Sent! ✓';
+            button.classList.add('bg-green-600');
+            button.classList.remove('bg-blue-600');
+            
+            // Reset form
+            this.reset();
+            
+            // Reset button after 3 seconds
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('bg-green-600');
+                button.classList.add('bg-blue-600');
+            }, 3000);
+        });
+
+        // Add active navigation highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-blue-600', 'font-semibold');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-blue-600', 'font-semibold');
+                }
+            });
+        });
+
+        // Animate skill bars when they come into view
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillBars = entry.target.querySelectorAll('.skill-bar');
+                    skillBars.forEach(bar => {
+                        bar.style.width = bar.style.width || '0%';
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelector('#skills').addEventListener('scroll', () => {
+            observer.observe(document.querySelector('#skills'));
+        });
+
+        // Initialize skill bars animation on page load
+        setTimeout(() => {
+            const skillsSection = document.querySelector('#skills');
+            observer.observe(skillsSection);
+        }, 1000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'980549e96736bc58',t:'MTc1ODA3NzM0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
